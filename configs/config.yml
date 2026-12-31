@@ -1,0 +1,268 @@
+# ShardQuests Configuration (Official ShardMarket Addon)
+# Edit every quest, reward, and setting visually in-game with: /squestsadmin editor
+# Full documentation & AI assistant guide: plugins/ShardQuests/AI_GUIDE.md
+
+storage:
+  # SQLITE (zero-setup WAL mode) or MYSQL
+  type: SQLITE
+  flush-interval-seconds: 45
+  mysql:
+    host: "127.0.0.1"
+    port: 3306
+    database: "shardquests"
+    username: "root"
+    password: "change_me"
+    pool-size: 8
+    table-prefix: "sq_"
+
+quests:
+  # Number of active quests assigned per player each cycle
+  active-daily-count: 5
+  active-weekly-count: 3
+  # Reset interval lengths (24 hours for Daily, 168 hours / 7 days for Weekly)
+  daily-reset-hours: 24
+  weekly-reset-hours: 168
+  # Whether new players default to Auto-Claiming completed quests (players can toggle in GUI)
+  default-auto-claim: false
+  # Play an ActionBar progress ping when players advance quests
+  progress-actionbar: true
+  # Ignore breaking blocks recently placed by players to prevent MINE_BLOCKS farming
+  anti-place-farm: true
+
+  # Completion Bonus Chests unlocked once ALL active quests in a cycle are completed
+  daily-bonus:
+    enabled: true
+    shards: 350
+    command: ""
+    title: "Daily Mastery Chest"
+    description: "Complete all active Daily Quests before the reset"
+  weekly-bonus:
+    enabled: true
+    shards: 2000
+    command: ""
+    title: "Weekly Grand Vault"
+    description: "Complete all active Weekly Quests before the reset"
+
+gui:
+  main-title: "Shard Quests"
+  border-pane: "GRAY_STAINED_GLASS_PANE"
+  filler-pane: "BLACK_STAINED_GLASS_PANE"
+
+# Asynchronous GitHub Releases update checker (checks moterla022-del/ShardQuests off-thread)
+update-checker:
+  enabled: true
+  notify-admins-on-join: true
+  github-repo: "moterla022-del/ShardQuests"
+
+# ============================================================================
+# DAILY QUEST POOL (12 Balanced Starter Templates - 5 selected per cycle)
+# Objective types:
+#   MINE_BLOCKS, KILL_MOBS, PLACE_BLOCKS, CRAFT_ITEMS, SMELT_ITEMS,
+#   PLAYTIME_MINUTES, EARN_SHARDS, BUY_BLACKMARKET
+# ============================================================================
+daily-pool:
+  mine_stone:
+    title: "Quarry Runner"
+    description: "Mine 120 blocks underground"
+    objective: "MINE_BLOCKS"
+    target: "ANY"
+    amount: 120
+    shards: 75
+    command: ""
+    weight: 12
+    icon: "IRON_PICKAXE"
+  mine_ores:
+    title: "Vein Seeker"
+    description: "Mine 24 coal or iron ore blocks"
+    objective: "MINE_BLOCKS"
+    target: "COAL_ORE,IRON_ORE,DEEPSLATE_COAL_ORE,DEEPSLATE_IRON_ORE"
+    amount: 24
+    shards: 110
+    command: ""
+    weight: 10
+    icon: "IRON_ORE"
+  mine_diamonds:
+    title: "Crystal Prospector"
+    description: "Mine 6 diamond ores"
+    objective: "MINE_BLOCKS"
+    target: "DIAMOND_ORE,DEEPSLATE_DIAMOND_ORE"
+    amount: 6
+    shards: 150
+    command: ""
+    weight: 8
+    icon: "DIAMOND"
+  kill_mobs:
+    title: "Night Sweeper"
+    description: "Slay 25 hostile mobs"
+    objective: "KILL_MOBS"
+    target: "ANY"
+    amount: 25
+    shards: 95
+    command: ""
+    weight: 12
+    icon: "IRON_SWORD"
+  kill_zombies:
+    title: "Graveyard Shift"
+    description: "Slay 15 zombies"
+    objective: "KILL_MOBS"
+    target: "ZOMBIE"
+    amount: 15
+    shards: 90
+    command: ""
+    weight: 10
+    icon: "ROTTEN_FLESH"
+  kill_skeletons:
+    title: "Bone Collector"
+    description: "Slay 15 skeletons"
+    objective: "KILL_MOBS"
+    target: "SKELETON"
+    amount: 15
+    shards: 95
+    command: ""
+    weight: 10
+    icon: "BONE"
+  place_blocks:
+    title: "Base Architect"
+    description: "Place 100 building blocks"
+    objective: "PLACE_BLOCKS"
+    target: "ANY"
+    amount: 100
+    shards: 70
+    command: ""
+    weight: 11
+    icon: "BRICKS"
+  craft_items:
+    title: "Workshop Bench"
+    description: "Craft 32 items at a crafting table"
+    objective: "CRAFT_ITEMS"
+    target: "ANY"
+    amount: 32
+    shards: 80
+    command: ""
+    weight: 10
+    icon: "CRAFTING_TABLE"
+  smelt_items:
+    title: "Furnace Keeper"
+    description: "Smelt 24 items in a furnace"
+    objective: "SMELT_ITEMS"
+    target: "ANY"
+    amount: 24
+    shards: 85
+    command: ""
+    weight: 10
+    icon: "FURNACE"
+  playtime_daily:
+    title: "Daily Dedication"
+    description: "Stay active on the server for 30 minutes"
+    objective: "PLAYTIME_MINUTES"
+    target: "ANY"
+    amount: 30
+    shards: 100
+    command: ""
+    weight: 11
+    icon: "CLOCK"
+  earn_shards_daily:
+    title: "Shard Harvester"
+    description: "Earn 150 Shards from any source"
+    objective: "EARN_SHARDS"
+    target: "ANY"
+    amount: 150
+    shards: 120
+    command: ""
+    weight: 9
+    icon: "AMETHYST_SHARD"
+  blackmarket_visit:
+    title: "Shadow Buyer"
+    description: "Purchase 1 item from the Black Market"
+    objective: "BUY_BLACKMARKET"
+    target: "ANY"
+    amount: 1
+    shards: 140
+    command: ""
+    weight: 7
+    icon: "ENDER_EYE"
+
+# ============================================================================
+# WEEKLY QUEST POOL (8 Balanced Starter Templates - 3 selected per cycle)
+# ============================================================================
+weekly-pool:
+  weekly_miner:
+    title: "Deep Cavern Titan"
+    description: "Mine 1,500 blocks anywhere"
+    objective: "MINE_BLOCKS"
+    target: "ANY"
+    amount: 1500
+    shards: 650
+    command: ""
+    weight: 12
+    icon: "DIAMOND_PICKAXE"
+  weekly_slayer:
+    title: "Apex Hunter"
+    description: "Slay 250 mobs across the realm"
+    objective: "KILL_MOBS"
+    target: "ANY"
+    amount: 250
+    shards: 750
+    command: ""
+    weight: 12
+    icon: "DIAMOND_SWORD"
+  weekly_builder:
+    title: "Empire Builder"
+    description: "Place 1,200 building blocks"
+    objective: "PLACE_BLOCKS"
+    target: "ANY"
+    amount: 1200
+    shards: 550
+    command: ""
+    weight: 10
+    icon: "STONE_BRICKS"
+  weekly_crafter:
+    title: "Master Artisan"
+    description: "Craft 300 items"
+    objective: "CRAFT_ITEMS"
+    target: "ANY"
+    amount: 300
+    shards: 600
+    command: ""
+    weight: 10
+    icon: "ANVIL"
+  weekly_smelter:
+    title: "Foundry Baron"
+    description: "Smelt 250 items in furnaces"
+    objective: "SMELT_ITEMS"
+    target: "ANY"
+    amount: 250
+    shards: 625
+    command: ""
+    weight: 10
+    icon: "GOLD_INGOT"
+  weekly_playtime:
+    title: "Dedicated Veteran"
+    description: "Play for 300 minutes this week"
+    objective: "PLAYTIME_MINUTES"
+    target: "ANY"
+    amount: 300
+    shards: 800
+    command: ""
+    weight: 11
+    icon: "COMPASS"
+  weekly_shards:
+    title: "Crystal Tycoon"
+    description: "Earn 1,500 Shards from activities"
+    objective: "EARN_SHARDS"
+    target: "ANY"
+    amount: 1500
+    shards: 900
+    command: ""
+    weight: 9
+    icon: "NETHER_STAR"
+  weekly_blackmarket:
+    title: "Underground Syndicate"
+    description: "Purchase 4 items from the Black Market"
+    objective: "BUY_BLACKMARKET"
+    target: "ANY"
+    amount: 4
+    shards: 950
+    command: ""
+    weight: 8
+    icon: "ENDER_CHEST"
