@@ -1,0 +1,44 @@
+# ShardQuests Messages (Kyori MiniMessage - auto-downsampled on 1.8.8 - 1.15.2)
+# Signature Amethyst Royal Violet theme (#A855F7) with crisp slate & emerald accents.
+
+prefix: "<#A855F7><bold>QUESTS</bold> <#475569>» "
+
+general:
+  no-permission: "<prefix><#F43F5E>You do not have permission to do that."
+  player-only: "<prefix><#F43F5E>This command can only be used in-game."
+  player-not-found: "<prefix><#F43F5E>Player <#F8FAFC><player> <#F43F5E>was not found."
+  invalid-number: "<prefix><#F43F5E>Please enter a valid positive number."
+  reloaded: "<prefix><#22C55E>ShardQuests configuration, messages, and quest pools reloaded."
+
+quests:
+  progress-actionbar: "<#A855F7><title> <#64748B>» <#F8FAFC><progress><#64748B>/<#94A3B8><target>  <bar>"
+  completed-manual: "<prefix><#22C55E>Quest completed: <#C084FC><title><#94A3B8>! Open <#A855F7>/squests <#94A3B8>to claim <#38BDF8>+<shards> Shards<#94A3B8>."
+  completed-autoclaim: "<prefix><#22C55E>Quest completed: <#C084FC><title> <#64748B>» <#22C55E>Claimed <#38BDF8>+<shards> Shards<#94A3B8>!"
+  claimed-single: "<prefix><#22C55E>Claimed <#C084FC><title> <#64748B>» <#38BDF8>+<shards> Shards<#94A3B8>."
+  claimed-all: "<prefix><#22C55E>Claimed <#F8FAFC><count> <#94A3B8>quest reward(s) for <#38BDF8>+<shards> Shards<#94A3B8>!"
+  nothing-to-claim: "<prefix><#94A3B8>You have no completed quest rewards waiting right now."
+  bonus-claimed-daily: "<prefix><#F59E0B>Daily Mastery Chest unlocked! <#22C55E>Received <#38BDF8>+<shards> Shards <#64748B>(<#F59E0B>Streak: <streak><#64748B>)"
+  bonus-claimed-weekly: "<prefix><#F59E0B>Weekly Grand Vault unlocked! <#22C55E>Received <#38BDF8>+<shards> Shards<#94A3B8>!"
+  bonus-locked: "<prefix><#F43F5E>Complete all active <category> quests first to unlock this bonus chest."
+  bonus-already-claimed: "<prefix><#94A3B8>You already claimed this cycle's <category> bonus chest."
+  autoclaim-on: "<prefix><#22C55E>Auto-Claim enabled. Completed quests will pay out automatically."
+  autoclaim-off: "<prefix><#F59E0B>Auto-Claim disabled. Click quests in <#A855F7>/squests <#94A3B8>to claim manually."
+  cycle-reset-notice: "<prefix><#A855F7>Fresh <category> quests have arrived! Open <#C084FC>/squests <#94A3B8>to view your new objectives."
+
+editor:
+  prompt: "<prefix><#A855F7><title><#64748B>: <#94A3B8><prompt> <#64748B>(Type <#F43F5E>cancel <#64748B>to abort)"
+  cancelled: "<prefix><#94A3B8>Edit cancelled."
+  saved: "<prefix><#22C55E>Saved changes to <#F8FAFC>config.yml <#94A3B8>and reloaded live quest pools."
+  created: "<prefix><#22C55E>Created new <category> quest <#C084FC><id><#94A3B8>."
+  deleted: "<prefix><#F43F5E>Deleted <category> quest <#F8FAFC><id><#94A3B8>."
+  cannot-delete-last: "<prefix><#F43F5E>You must keep at least 1 quest template in this pool."
+  swapped-item: "<prefix><#22C55E>Updated <field> to <#F8FAFC><value><#94A3B8>."
+
+admin:
+  reset-player: "<prefix><#22C55E>Reset <scope> quests for <#F8FAFC><player><#94A3B8>."
+  reset-all: "<prefix><#22C55E>Reset <scope> quests for <#F8FAFC><count> <#94A3B8>online player(s)."
+  rerolled: "<prefix><#22C55E>Rerolled <scope> quests for <#F8FAFC><player><#94A3B8>."
+  completed-slot: "<prefix><#22C55E>Completed <category> slot <#F8FAFC>#<slot> <#94A3B8>for <#F8FAFC><player><#94A3B8>."
+  completed-all: "<prefix><#22C55E>Completed all <category> quests for <#F8FAFC><player><#94A3B8>."
+  added-progress: "<prefix><#22C55E>Added <#F8FAFC>+<amount> <#94A3B8>progress to <category> slot <#F8FAFC>#<slot> <#94A3B8>for <#F8FAFC><player><#94A3B8>."
+  invalid-slot: "<prefix><#F43F5E>Quest slot <#F8FAFC>#<slot> <#F43F5E>does not exist for that player."
